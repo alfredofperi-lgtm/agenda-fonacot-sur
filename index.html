@@ -6,179 +6,255 @@
 <title>Agenda Fonacot — Región Sur</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:100vh}
-.login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem}
-.login-card{background:#fff;border:0.5px solid #e0e0d8;border-radius:16px;padding:2rem;width:100%;max-width:420px;box-shadow:0 2px 20px rgba(0,0,0,.06)}
-.login-card h1{font-size:20px;font-weight:600;margin-bottom:4px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f7f7f4;color:#1a1a1a;min-height:100vh;font-size:14px}
+
+/* LOGIN */
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem;background:#f7f7f4}
+.login-card{background:#fff;border:0.5px solid #e2e2da;border-radius:16px;padding:2rem;width:100%;max-width:400px}
+.logo-tag{font-size:11px;font-weight:700;letter-spacing:.14em;color:#0f6e56;text-transform:uppercase;margin-bottom:1.25rem}
+.login-card h1{font-size:18px;font-weight:500;margin-bottom:4px}
 .login-card p{font-size:13px;color:#888;margin-bottom:1.5rem}
-.login-logo{font-size:13px;font-weight:700;letter-spacing:.12em;color:#1a6b3c;margin-bottom:1rem;text-transform:uppercase}
-.user-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0.5px solid #e0e0d8;border-radius:12px;background:#fff;cursor:pointer;margin-bottom:8px;text-align:left}
-.user-btn:hover{background:#f5f5f0;border-color:#ccc}
-.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
-.info .name{font-size:14px;font-weight:500}
-.info .plaza{font-size:12px;color:#888}
-.role-badge{font-size:10px;padding:2px 8px;border-radius:100px;background:#e8f5ee;color:#1a6b3c;font-weight:500;margin-left:auto}
-.av-1{background:#dbeafe;color:#1e40af}
-.av-2{background:#d1fae5;color:#065f46}
-.av-3{background:#fef3c7;color:#92400e}
-.av-4{background:#fce7f3;color:#9d174d}
-.av-sup{background:#1a6b3c;color:#fff}
-.app{display:none;min-height:100vh}
-.topbar{background:#fff;border-bottom:0.5px solid #e0e0d8;padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
-.topbar-left{display:flex;align-items:center;gap:12px}
-.topbar-logo{font-size:12px;font-weight:700;letter-spacing:.12em;color:#1a6b3c;text-transform:uppercase}
-.topbar-sep{width:1px;height:20px;background:#e0e0d8}
-.topbar-title{font-size:14px;color:#555}
-.topbar-right{display:flex;align-items:center;gap:10px}
-.logout-btn{font-size:12px;border:0.5px solid #e0e0d8;border-radius:8px;padding:4px 10px;background:none;cursor:pointer;color:#555}
-.main{padding:1.5rem;max-width:1200px;margin:0 auto}
-.date-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px}
-.date-nav{display:flex;align-items:center;gap:8px}
-.date-nav button{background:#fff;border:0.5px solid #e0e0d8;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px}
-.date-display{font-size:15px;font-weight:500;min-width:210px;text-align:center}
-.tabs{display:flex;gap:4px;margin-bottom:1.25rem;border-bottom:0.5px solid #e0e0d8}
-.tab{font-size:13px;padding:7px 16px;cursor:pointer;color:#888;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-0.5px}
-.tab.active{color:#1a1a1a;font-weight:500;border-bottom-color:#1a1a1a}
-.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1.25rem}
-.kpi{background:#fff;border:0.5px solid #e0e0d8;border-radius:10px;padding:.75rem 1rem}
-.kpi-val{font-size:24px;font-weight:600;line-height:1}
-.kpi-lbl{font-size:11px;color:#888;margin-top:4px}
-.directors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
-.director-card{background:#fff;border:0.5px solid #e0e0d8;border-radius:14px;padding:1rem 1.25rem}
-.own-card{border-color:#1a6b3c}
-.director-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
-.dir-name{font-size:14px;font-weight:500;line-height:1.3}
-.dir-plaza{font-size:11px;color:#888;margin-top:2px}
-.acts-list{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.act-item{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:8px;border:0.5px solid #eeede8;background:#fafaf7;cursor:pointer}
-.act-item:hover{border-color:#ccc}
-.act-time{font-size:11px;color:#aaa;min-width:38px;padding-top:1px;flex-shrink:0}
-.act-text{font-size:12px;flex:1;line-height:1.4}
-.act-badge{font-size:10px;padding:2px 6px;border-radius:100px;flex-shrink:0;margin-top:1px;white-space:nowrap}
-.b-visita{background:#dbeafe;color:#1e40af}
-.b-reunion{background:#d1fae5;color:#065f46}
-.b-meta{background:#fef3c7;color:#92400e}
-.b-reporte{background:#f3f4f6;color:#374151}
-.b-llamada{background:#fce7f3;color:#9d174d}
-.add-btn{display:flex;align-items:center;gap:6px;font-size:12px;color:#aaa;border:0.5px dashed #ddd;background:none;border-radius:8px;padding:6px 9px;cursor:pointer;width:100%;margin-top:6px}
-.add-btn:hover{color:#555;border-color:#aaa}
-.empty-msg{font-size:12px;color:#bbb;padding:6px 2px;font-style:italic}
-.weekly-wrap{overflow-x:auto}
-.weekly-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
-.weekly-table th{font-weight:500;color:#888;text-align:left;padding:7px 10px;border-bottom:0.5px solid #e0e0d8;font-size:11px}
-.weekly-table td{padding:8px 10px;border-bottom:0.5px solid #eeede8;vertical-align:top}
-.weekly-table tr:last-child td{border-bottom:none}
-.weekly-table tr:hover td{background:#fafaf7}
-.chip{display:inline-block;font-size:10px;padding:2px 7px;border-radius:100px;margin:1px 2px}
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;padding:1rem}
-.overlay.open{display:flex}
-.modal{background:#fff;border-radius:16px;padding:1.5rem;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.12)}
-.modal h3{font-size:16px;font-weight:600;margin-bottom:3px}
-.modal-sub{font-size:12px;color:#888;margin-bottom:1rem}
-.form-group{margin-bottom:12px}
-.form-group label{font-size:12px;color:#555;display:block;margin-bottom:4px}
-.form-group input,.form-group select,.form-group textarea{width:100%;font-size:13px;padding:8px 10px;border:0.5px solid #e0e0d8;border-radius:8px;background:#fff;outline:none}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#1a6b3c}
-.form-group textarea{height:70px;resize:none}
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem;align-items:center}
-.btn-del{background:none;border:0.5px solid #fca5a5;color:#dc2626;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;margin-right:auto;display:none}
-.btn-cancel{background:none;border:0.5px solid #e0e0d8;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;color:#555}
-.btn-save{background:#1a6b3c;border:none;border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer;color:#fff;font-weight:500}
+.user-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0.5px solid #e2e2da;border-radius:10px;background:#fff;cursor:pointer;margin-bottom:8px;text-align:left;transition:background .12s}
+.user-btn:hover{background:#f7f7f4}
+.u-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.u-name{font-size:13px;font-weight:500;color:#1a1a1a}
+.u-role{font-size:11px;color:#888;margin-top:1px}
+.av1{background:#e1f5ee;color:#085041}
+.av2{background:#e6f1fb;color:#0c447c}
+.av3{background:#faeeda;color:#633806}
+.av4{background:#fbeaf0;color:#72243e}
+.av5{background:#1d9e75;color:#fff}
+.sup-sep{border-top:0.5px solid #e2e2da;margin:10px 0}
+.conn-status{font-size:11px;color:#aaa;text-align:center;margin-top:1rem}
+
+/* APP SHELL */
+.app{display:none}
+.topbar{background:#fff;border-bottom:0.5px solid #e2e2da;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;position:sticky;top:0;z-index:100}
+.tb-left{display:flex;align-items:center;gap:10px}
+.tb-logo{font-size:11px;font-weight:700;letter-spacing:.14em;color:#0f6e56;text-transform:uppercase}
+.tb-div{width:1px;height:16px;background:#e2e2da}
+.tb-title{font-size:13px;color:#666}
+.tb-right{display:flex;align-items:center;gap:8px}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:11px;color:#888}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#1d9e75;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.tb-user{font-size:12px;color:#666;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-sm{font-size:12px;border:0.5px solid #e2e2da;border-radius:7px;padding:4px 10px;background:none;cursor:pointer;color:#555}
+.btn-sm:hover{background:#f7f7f4}
+
+/* LAYOUT */
+.layout{display:flex;height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;border-right:0.5px solid #e2e2da;background:#fff;padding:1rem 0;overflow-y:auto}
+.content{flex:1;overflow-y:auto;padding:1.25rem}
+
+/* SIDEBAR */
+.sb-section{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#aaa;padding:0 1rem;margin-bottom:6px;margin-top:16px}
+.sb-section:first-child{margin-top:0}
+.dir-item{display:flex;align-items:center;gap:9px;padding:8px 1rem;cursor:pointer;border-left:2px solid transparent;transition:background .1s}
+.dir-item:hover{background:#f7f7f4}
+.dir-item.active{background:#e1f5ee;border-left-color:#0f6e56}
+.di-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.di-name{font-size:12px;font-weight:500;color:#1a1a1a;line-height:1.3}
+.di-plaza{font-size:11px;color:#888}
+.di-count{margin-left:auto;font-size:11px;color:#888;background:#f7f7f4;border-radius:100px;padding:1px 7px}
+.dir-item.active .di-count{background:#c0e8d5;color:#0f6e56}
+
+/* DATE NAV */
+.date-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.date-nav{display:flex;align-items:center;gap:6px}
+.nav-btn{background:#fff;border:0.5px solid #e2e2da;border-radius:7px;padding:5px 10px;cursor:pointer;font-size:13px;color:#1a1a1a}
+.nav-btn:hover{background:#f7f7f4}
+.date-label{font-size:15px;font-weight:500;min-width:220px;text-align:center}
+.today-btn{font-size:11px;border:0.5px solid #e2e2da;border-radius:7px;padding:4px 10px;background:#fff;cursor:pointer;color:#555}
+.today-btn:hover{background:#f7f7f4}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.kpi{background:#fff;border:0.5px solid #e2e2da;border-radius:10px;padding:10px 14px}
+.kpi-val{font-size:22px;font-weight:500;line-height:1;color:#1a1a1a}
+.kpi-lbl{font-size:11px;color:#888;margin-top:3px}
+.kpi.alert .kpi-val{color:#a32d2d}
+
+/* AGENDA VIEW */
+.agenda-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.agenda-title{font-size:14px;font-weight:500}
+.view-tabs{display:flex;gap:2px;margin-left:auto}
+.vt{font-size:12px;border:0.5px solid #e2e2da;border-radius:7px;padding:4px 10px;cursor:pointer;background:#fff;color:#555}
+.vt.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+
+/* TIME GRID */
+.time-grid{display:flex;flex-direction:column;gap:0}
+.time-slot{display:flex;align-items:flex-start;gap:0;min-height:52px;border-bottom:0.5px solid #f0f0eb}
+.time-slot:last-child{border-bottom:none}
+.ts-hour{width:54px;flex-shrink:0;padding-top:6px;font-size:11px;color:#bbb;text-align:right;padding-right:12px}
+.ts-body{flex:1;padding:4px 0 4px 0;display:flex;flex-direction:column;gap:4px}
+.event-block{display:flex;align-items:stretch;gap:0;border-radius:8px;overflow:hidden;cursor:pointer;transition:opacity .12s}
+.event-block:hover{opacity:.85}
+.ev-accent{width:4px;flex-shrink:0}
+.ev-body{flex:1;padding:7px 10px;background:#fff;border:0.5px solid #e2e2da;border-left:none;border-radius:0 8px 8px 0}
+.ev-top{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.ev-time{font-size:11px;color:#aaa;flex-shrink:0}
+.ev-type{font-size:10px;padding:2px 7px;border-radius:100px;flex-shrink:0}
+.ev-desc{font-size:12px;color:#1a1a1a;line-height:1.4}
+.ev-dir{font-size:11px;color:#888;margin-top:2px}
+.no-events{font-size:13px;color:#bbb;padding:1.5rem 0;font-style:italic}
+.add-slot-btn{display:flex;align-items:center;gap:6px;font-size:12px;color:#bbb;background:none;border:none;cursor:pointer;padding:6px 0;width:100%}
+.add-slot-btn:hover{color:#555}
+
+/* TYPE COLORS */
+.t-visita .ev-accent{background:#1d9e75}
+.t-visita .ev-type{background:#e1f5ee;color:#085041}
+.t-reunion .ev-accent{background:#378add}
+.t-reunion .ev-type{background:#e6f1fb;color:#0c447c}
+.t-meta .ev-accent{background:#ba7517}
+.t-meta .ev-type{background:#faeeda;color:#633806}
+.t-reporte .ev-accent{background:#888780}
+.t-reporte .ev-type{background:#f1efe8;color:#444441}
+.t-llamada .ev-accent{background:#d4537e}
+.t-llamada .ev-type{background:#fbeaf0;color:#72243e}
+
+/* ALL DIRECTORS TABLE */
+.all-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dir-column{background:#fff;border:0.5px solid #e2e2da;border-radius:12px;overflow:hidden}
+.dc-header{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:0.5px solid #f0f0eb}
+.dc-body{padding:8px 0}
+.dc-event{display:flex;align-items:flex-start;gap:0;margin:0 8px 6px;border-radius:8px;overflow:hidden;cursor:pointer}
+.dc-event:hover{opacity:.85}
+.dc-accent{width:3px;flex-shrink:0;border-radius:3px 0 0 3px}
+.dc-info{flex:1;padding:6px 10px;background:#fafaf7;border:0.5px solid #eeede8;border-left:none;border-radius:0 7px 7px 0}
+.dc-row{display:flex;align-items:center;gap:6px}
+.dc-time{font-size:11px;color:#aaa;flex-shrink:0;min-width:36px}
+.dc-badge{font-size:10px;padding:1px 6px;border-radius:100px}
+.dc-text{font-size:12px;color:#1a1a1a;margin-top:2px;line-height:1.35}
+.dc-empty{font-size:12px;color:#bbb;padding:10px 14px;font-style:italic}
+
+/* MODAL */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:14px;padding:1.5rem;width:100%;max-width:400px;box-shadow:0 4px 32px rgba(0,0,0,.1)}
+.modal-head{margin-bottom:1rem}
+.modal-head h3{font-size:15px;font-weight:500;margin-bottom:2px}
+.modal-head p{font-size:12px;color:#888}
+.field{margin-bottom:12px}
+.field label{font-size:12px;color:#555;display:block;margin-bottom:4px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;font-size:13px;padding:8px 10px;border:0.5px solid #e2e2da;border-radius:8px;background:#fff;color:#1a1a1a;outline:none;font-family:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#1d9e75;box-shadow:0 0 0 3px rgba(29,158,117,.1)}
+.field textarea{height:72px;resize:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;align-items:center}
+.btn-del{background:none;border:0.5px solid #f09595;color:#a32d2d;border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;margin-right:auto;display:none}
+.btn-cancel{background:none;border:0.5px solid #e2e2da;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;color:#555}
+.btn-save{background:#0f6e56;border:none;border-radius:8px;padding:7px 18px;font-size:13px;cursor:pointer;color:#fff;font-weight:500}
 .btn-save:disabled{background:#aaa;cursor:not-allowed}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:13px;padding:10px 20px;border-radius:100px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
+.err{background:#fcebeb;border:0.5px solid #f09595;border-radius:7px;padding:7px 10px;font-size:12px;color:#a32d2d;margin-bottom:10px;display:none}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-size:13px;padding:9px 18px;border-radius:100px;z-index:300;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:4px;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.sup-banner{background:#e8f5ee;border:0.5px solid #a7d7b8;border-radius:10px;padding:10px 14px;margin-bottom:1.25rem;font-size:13px;color:#1a6b3c;display:none}
-.err-box{background:#fee2e2;border:0.5px solid #fca5a5;border-radius:8px;padding:8px 12px;font-size:12px;color:#dc2626;margin-bottom:10px;display:none}
+
+/* SUP BANNER */
+.sup-banner{background:#e1f5ee;border:0.5px solid #9fe1cb;border-radius:9px;padding:9px 14px;margin-bottom:1rem;font-size:12px;color:#085041;display:none}
 </style>
 </head>
 <body>
 
-<div class="login-screen" id="login-screen">
+<!-- LOGIN -->
+<div class="login-wrap" id="login-wrap">
   <div class="login-card">
-    <div class="login-logo">Fonacot</div>
+    <div class="logo-tag">Fonacot</div>
     <h1>Agenda Región Sur</h1>
     <p>Selecciona tu nombre para continuar</p>
     <button class="user-btn" onclick="login(0)">
-      <div class="av av-1">AT</div>
-      <div class="info"><div class="name">Alfonso Miguel Thomassiny Azcona</div><div class="plaza">Director Estatal · Mérida</div></div>
+      <div class="u-av av1">AT</div>
+      <div><div class="u-name">Alfonso Miguel Thomassiny Azcona</div><div class="u-role">Director Estatal · Mérida</div></div>
     </button>
     <button class="user-btn" onclick="login(1)">
-      <div class="av av-2">BC</div>
-      <div class="info"><div class="name">Brenda Cabrera Jiménez</div><div class="plaza">Directora Estatal · Villahermosa</div></div>
+      <div class="u-av av2">BC</div>
+      <div><div class="u-name">Brenda Cabrera Jiménez</div><div class="u-role">Directora Estatal · Villahermosa</div></div>
     </button>
     <button class="user-btn" onclick="login(2)">
-      <div class="av av-3">RS</div>
-      <div class="info"><div class="name">Raúl Enrique Sánchez Espinosa</div><div class="plaza">Director Estatal · Tuxtla Gutiérrez</div></div>
+      <div class="u-av av3">RS</div>
+      <div><div class="u-name">Raúl Enrique Sánchez Espinosa</div><div class="u-role">Director Estatal · Tuxtla Gutiérrez</div></div>
     </button>
     <button class="user-btn" onclick="login(3)">
-      <div class="av av-4">SM</div>
-      <div class="info"><div class="name">Susana del Muro Jaime</div><div class="plaza">Directora Estatal · Puebla</div></div>
+      <div class="u-av av4">SM</div>
+      <div><div class="u-name">Susana del Muro Jaime</div><div class="u-role">Directora Estatal · Puebla</div></div>
     </button>
-    <button class="user-btn" onclick="login('sup')" style="margin-top:8px;border-color:#1a6b3c">
-      <div class="av av-sup">DR</div>
-      <div class="info"><div class="name">Director Regional Sur</div><div class="plaza">Supervisión · Todas las plazas</div></div>
-      <span class="role-badge">Supervisor</span>
+    <div class="sup-sep"></div>
+    <button class="user-btn" onclick="login('sup')" style="border-color:#1d9e75">
+      <div class="u-av av5">DR</div>
+      <div><div class="u-name">Director Regional Sur</div><div class="u-role">Supervisión · Todas las plazas</div></div>
     </button>
-    <p id="db-status" style="font-size:11px;color:#aaa;text-align:center;margin-top:1rem">Conectando...</p>
+    <div class="conn-status" id="conn-status">Conectando con Firebase...</div>
   </div>
 </div>
 
+<!-- APP -->
 <div class="app" id="app">
   <div class="topbar">
-    <div class="topbar-left">
-      <span class="topbar-logo">Fonacot</span>
-      <div class="topbar-sep"></div>
-      <span class="topbar-title">Agenda Región Sur</span>
+    <div class="tb-left">
+      <span class="tb-logo">Fonacot</span>
+      <div class="tb-div"></div>
+      <span class="tb-title">Agenda Región Sur</span>
     </div>
-    <div class="topbar-right">
-      <span style="font-size:12px;color:#888"><span class="live-dot"></span>En vivo</span>
-      <span id="current-user-label" style="font-size:13px;color:#888"></span>
-      <button class="logout-btn" onclick="logout()">Salir</button>
+    <div class="tb-right">
+      <div class="live-badge"><div class="live-dot"></div>En vivo</div>
+      <span class="tb-user" id="tb-user"></span>
+      <button class="btn-sm" onclick="logout()">Salir</button>
     </div>
   </div>
-  <div class="main">
-    <div class="sup-banner" id="sup-banner">👁 Modo supervisor — viendo actividades de todos los directores en tiempo real</div>
-    <div class="date-bar">
-      <div class="date-nav">
-        <button onclick="changeDay(-1)">‹</button>
-        <span class="date-display" id="date-display"></span>
-        <button onclick="changeDay(1)">›</button>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar"></div>
+
+    <!-- MAIN -->
+    <div class="content">
+      <div class="sup-banner" id="sup-banner">Vista de supervisor — ves las actividades de todos los directores en tiempo real</div>
+
+      <div class="date-bar">
+        <div class="date-nav">
+          <button class="nav-btn" onclick="changeDay(-1)">&#8249;</button>
+          <span class="date-label" id="date-label"></span>
+          <button class="nav-btn" onclick="changeDay(1)">&#8250;</button>
+        </div>
+        <button class="today-btn" onclick="goToday()">Hoy</button>
       </div>
-      <button onclick="goToday()" style="font-size:12px;border:0.5px solid #e0e0d8;border-radius:8px;padding:5px 12px;background:#fff;cursor:pointer;color:#555">Hoy</button>
-    </div>
-    <div class="kpi-row">
-      <div class="kpi"><div class="kpi-val" id="kpi-act">0</div><div class="kpi-lbl">Actividades del día</div></div>
-      <div class="kpi"><div class="kpi-val" id="kpi-vis">0</div><div class="kpi-lbl">Visitas a empresas</div></div>
-      <div class="kpi"><div class="kpi-val" id="kpi-rep">0</div><div class="kpi-lbl">Reportes registrados</div></div>
-      <div class="kpi"><div class="kpi-val" id="kpi-alert" style="color:#dc2626">0</div><div class="kpi-lbl">Sin actividad registrada</div></div>
-    </div>
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('diario',this)">Vista diaria</button>
-      <button class="tab" onclick="switchTab('semanal',this)">Vista semanal</button>
-    </div>
-    <div id="view-diario"><div class="directors-grid" id="directors-grid"></div></div>
-    <div id="view-semanal" style="display:none">
-      <div class="weekly-wrap">
-        <table class="weekly-table">
-          <thead><tr><th style="min-width:150px">Director / Plaza</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr></thead>
-          <tbody id="weekly-body"></tbody>
-        </table>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="kpi-val" id="kpi-tot">0</div><div class="kpi-lbl">Actividades</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-vis">0</div><div class="kpi-lbl">Visitas</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-rep">0</div><div class="kpi-lbl">Reportes</div></div>
+        <div class="kpi alert"><div class="kpi-val" id="kpi-sin">0</div><div class="kpi-lbl">Sin actividad</div></div>
       </div>
+
+      <div class="agenda-header">
+        <span class="agenda-title" id="agenda-title">Agenda del día</span>
+        <div class="view-tabs" id="view-tabs">
+          <button class="vt on" onclick="setView('timeline',this)">Línea de tiempo</button>
+          <button class="vt" onclick="setView('all',this)">Todos los directores</button>
+        </div>
+      </div>
+
+      <div id="view-timeline"></div>
+      <div id="view-all" style="display:none"></div>
     </div>
   </div>
 </div>
 
-<div class="overlay" id="modal-overlay">
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal-backdrop">
   <div class="modal">
-    <h3 id="modal-title">Nueva actividad</h3>
-    <p class="modal-sub" id="modal-sub"></p>
-    <div class="err-box" id="modal-error"></div>
-    <div class="form-group"><label>Fecha</label><input type="date" id="f-fecha"></div>
-    <div class="form-group"><label>Hora</label><input type="time" id="f-hora"></div>
-    <div class="form-group">
+    <div class="modal-head">
+      <h3 id="m-title">Nueva actividad</h3>
+      <p id="m-sub"></p>
+    </div>
+    <div class="err" id="m-err"></div>
+    <div class="row2">
+      <div class="field"><label>Fecha</label><input type="date" id="f-fecha"></div>
+      <div class="field"><label>Hora</label><input type="time" id="f-hora"></div>
+    </div>
+    <div class="field">
       <label>Tipo de actividad</label>
       <select id="f-tipo">
         <option value="visita">Visita a empresa</option>
@@ -188,11 +264,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <option value="llamada">Llamada / videoconferencia</option>
       </select>
     </div>
-    <div class="form-group"><label>Descripción</label><textarea id="f-desc" placeholder="Detalle de la actividad..."></textarea></div>
-    <div class="modal-actions">
-      <button class="btn-del" id="btn-del" onclick="deleteActivity()">🗑 Eliminar</button>
+    <div class="field"><label>Descripción de la actividad</label><textarea id="f-desc" placeholder="Escribe los detalles del evento..."></textarea></div>
+    <div class="modal-foot">
+      <button class="btn-del" id="btn-del" onclick="deleteAct()">Eliminar</button>
       <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
-      <button class="btn-save" id="btn-save" onclick="saveActivity()">Guardar</button>
+      <button class="btn-save" id="btn-save" onclick="saveAct()">Guardar actividad</button>
     </div>
   </div>
 </div>
@@ -200,259 +276,277 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div class="toast" id="toast"></div>
 
 <script>
-const DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const typeLabels={visita:'Visita',reunion:'Reunión',meta:'Meta',reporte:'Reporte',llamada:'Llamada'};
-const typeBadge={visita:'b-visita',reunion:'b-reunion',meta:'b-meta',reporte:'b-reporte',llamada:'b-llamada'};
-const chipBg={visita:'#dbeafe',reunion:'#d1fae5',meta:'#fef3c7',llamada:'#fce7f3',reporte:'#f3f4f6'};
-const chipFg={visita:'#1e40af',reunion:'#065f46',meta:'#92400e',llamada:'#9d174d',reporte:'#374151'};
+var DAYS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var TYPE_LABEL={visita:'Visita',reunion:'Reunión',meta:'Meta',reporte:'Reporte',llamada:'Llamada'};
+var TYPE_CLASS={visita:'t-visita',reunion:'t-reunion',meta:'t-meta',reporte:'t-reporte',llamada:'t-llamada'};
+var BADGE_CLASS={visita:'ev-type',reunion:'ev-type',meta:'ev-type',reporte:'ev-type',llamada:'ev-type'};
 
-const directors=[
-  {name:'Alfonso Miguel Thomassiny Azcona',short:'A. Thomassiny',plaza:'Mérida',av:'AT',avClass:'av-1',fem:false},
-  {name:'Brenda Cabrera Jiménez',short:'B. Cabrera',plaza:'Villahermosa',av:'BC',avClass:'av-2',fem:true},
-  {name:'Raúl Enrique Sánchez Espinosa',short:'R. Sánchez',plaza:'Tuxtla Gutiérrez',av:'RS',avClass:'av-3',fem:false},
-  {name:'Susana del Muro Jaime',short:'S. del Muro',plaza:'Puebla',av:'SM',avClass:'av-4',fem:true},
+var DIRS=[
+  {name:'Alfonso Miguel Thomassiny Azcona',short:'A. Thomassiny',plaza:'Mérida',av:'AT',avc:'av1',fem:false},
+  {name:'Brenda Cabrera Jiménez',short:'B. Cabrera',plaza:'Villahermosa',av:'BC',avc:'av2',fem:true},
+  {name:'Raúl Enrique Sánchez Espinosa',short:'R. Sánchez',plaza:'Tuxtla Gutiérrez',av:'RS',avc:'av3',fem:false},
+  {name:'Susana del Muro Jaime',short:'S. del Muro',plaza:'Puebla',av:'SM',avc:'av4',fem:true},
 ];
 
-let db=null,currentUser=null,currentDate=new Date(),activeTab='diario';
-let allActivities=[],unsubscribe=null,editingId=null,modalDirIdx=null;
+var db=null, currentUser=null, currentDate=new Date(), currentView='timeline';
+var allActs=[], unsub=null, editId=null, modalDir=null, selectedDir=null;
 
-function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dateKey(d){
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function pad(n){return n<10?'0'+n:String(n);}
 function formatDate(d){return DAYS[d.getDay()]+', '+d.getDate()+' de '+MONTHS[d.getMonth()]+' '+d.getFullYear();}
 
-function showToast(msg){
-  const t=document.getElementById('toast');
+function toast(msg){
+  var t=document.getElementById('toast');
   t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),3000);
+  setTimeout(function(){t.classList.remove('show');},2800);
 }
 
-function resetSaveBtn(){
-  const b=document.getElementById('btn-save');
+function resetBtn(){
+  var b=document.getElementById('btn-save');
   b.disabled=false;
-  b.textContent=editingId?'Actualizar':'Guardar';
+  b.textContent=editId?'Actualizar actividad':'Guardar actividad';
 }
 
-// Load Firebase compat
-const s1=document.createElement('script');
-s1.src='https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js';
-s1.onload=function(){
-  const s2=document.createElement('script');
-  s2.src='https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js';
-  s2.onload=function(){
+/* FIREBASE LOAD */
+function loadScript(src,cb){
+  var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s);
+}
+loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js',function(){
+  loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js',function(){
     firebase.initializeApp({
-      apiKey:"AIzaSyCvMG18Kxnm9ncYxyZRKedCKNjwLrvG2S4",
-      authDomain:"agenda-fonacot-sur.firebaseapp.com",
-      projectId:"agenda-fonacot-sur",
-      storageBucket:"agenda-fonacot-sur.firebasestorage.app",
-      messagingSenderId:"851616966821",
-      appId:"1:851616966821:web:aef1e3b2af0ef20cc5c54c"
+      apiKey:'AIzaSyCvMG18Kxnm9ncYxyZRKedCKNjwLrvG2S4',
+      authDomain:'agenda-fonacot-sur.firebaseapp.com',
+      projectId:'agenda-fonacot-sur',
+      storageBucket:'agenda-fonacot-sur.firebasestorage.app',
+      messagingSenderId:'851616966821',
+      appId:'1:851616966821:web:aef1e3b2af0ef20cc5c54c'
     });
     db=firebase.firestore();
-    document.getElementById('db-status').textContent='✓ Conectado a Firebase';
-  };
-  s2.onerror=function(){document.getElementById('db-status').textContent='⚠ Error al cargar Firestore';};
-  document.head.appendChild(s2);
-};
-s1.onerror=function(){document.getElementById('db-status').textContent='⚠ Error al cargar Firebase';};
-document.head.appendChild(s1);
+    document.getElementById('conn-status').textContent='✓ Conectado a Firebase';
+  });
+});
 
 window.login=function(idx){
-  if(!db){showToast('Espera, conectando...');return;}
+  if(!db){toast('Espera, conectando...');return;}
   currentUser=idx;
-  document.getElementById('login-screen').style.display='none';
+  selectedDir=(idx==='sup')?null:idx;
+  document.getElementById('login-wrap').style.display='none';
   document.getElementById('app').style.display='block';
-  const isSup=idx==='sup';
+  var isSup=idx==='sup';
   document.getElementById('sup-banner').style.display=isSup?'block':'none';
-  document.getElementById('current-user-label').textContent=isSup?'Director Regional Sur':directors[idx].name;
-  document.getElementById('date-display').textContent=formatDate(currentDate);
-  startListening();
+  document.getElementById('tb-user').textContent=isSup?'Director Regional Sur':DIRS[idx].name;
+  document.getElementById('date-label').textContent=formatDate(currentDate);
+  buildSidebar();
+  startListen();
 };
 
 window.logout=function(){
-  if(unsubscribe)unsubscribe();
-  currentUser=null;allActivities=[];
+  if(unsub)unsub();
+  currentUser=null;allActs=[];selectedDir=null;
   document.getElementById('app').style.display='none';
-  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('login-wrap').style.display='flex';
 };
 
-function startListening(){
-  if(unsubscribe)unsubscribe();
-  unsubscribe=db.collection('actividades')
-    .orderBy('fecha','asc')
-    .orderBy('hora','asc')
+function startListen(){
+  if(unsub)unsub();
+  unsub=db.collection('actividades').orderBy('fecha','asc').orderBy('hora','asc')
     .onSnapshot(function(snap){
-      allActivities=[];
-      snap.forEach(function(d){allActivities.push(Object.assign({id:d.id},d.data()));});
-      if(activeTab==='diario')renderDaily();else renderWeekly();
-      updateKPIs();
-    },function(err){
-      showToast('Error: '+err.message);
-    });
+      allActs=[];
+      snap.forEach(function(d){allActs.push(Object.assign({id:d.id},d.data()));});
+      buildSidebar();
+      render();
+    },function(err){toast('Error: '+err.message);});
 }
+
+function buildSidebar(){
+  var dk=dateKey(currentDate);
+  var isSup=currentUser==='sup';
+  var html='<div class="sb-section">Directores</div>';
+  if(isSup){
+    html+='<div class="dir-item'+(selectedDir===null?' active':'')+'" onclick="selectDir(null)"><div class="u-av di-av av5" style="font-size:10px">TODOS</div><div><div class="di-name">Todos</div><div class="di-plaza">Vista global</div></div></div>';
+  }
+  DIRS.forEach(function(d,i){
+    if(!isSup&&currentUser!==i)return;
+    var cnt=allActs.filter(function(a){return a.fecha===dk&&a.directorIdx===i;}).length;
+    var active=selectedDir===i;
+    html+='<div class="dir-item'+(active?' active':'')+'" onclick="selectDir('+i+')"><div class="u-av di-av '+d.avc+'">'+d.av+'</div><div class="di-name" style="font-size:12px">'+d.short+'</div><div class="di-count">'+cnt+'</div></div>';
+  });
+  document.getElementById('sidebar').innerHTML=html;
+}
+
+window.selectDir=function(idx){
+  selectedDir=idx;
+  buildSidebar();
+  render();
+};
+
+function render(){
+  updateKPIs();
+  if(currentView==='timeline') renderTimeline();
+  else renderAll();
+}
+
+function updateKPIs(){
+  var dk=dateKey(currentDate);
+  var acts=allActs.filter(function(a){return a.fecha===dk;});
+  document.getElementById('kpi-tot').textContent=acts.length;
+  document.getElementById('kpi-vis').textContent=acts.filter(function(a){return a.tipo==='visita';}).length;
+  document.getElementById('kpi-rep').textContent=acts.filter(function(a){return a.tipo==='reporte';}).length;
+  var sin=0;
+  DIRS.forEach(function(_,i){if(!acts.some(function(a){return a.directorIdx===i;}))sin++;});
+  document.getElementById('kpi-sin').textContent=sin;
+}
+
+var HOURS=['07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+
+function renderTimeline(){
+  var dk=dateKey(currentDate);
+  var isSup=currentUser==='sup';
+  var dirFilter=selectedDir;
+  var acts=allActs.filter(function(a){
+    if(a.fecha!==dk)return false;
+    if(dirFilter!==null&&a.directorIdx!==dirFilter)return false;
+    return true;
+  });
+  var canAdd=!isSup||(isSup&&dirFilter!==null);
+  var dirForAdd=isSup?dirFilter:currentUser;
+
+  var html='';
+  HOURS.forEach(function(h){
+    var slotActs=acts.filter(function(a){return a.hora&&a.hora.slice(0,2)===h.slice(0,2);});
+    html+='<div class="time-slot"><div class="ts-hour">'+h+'</div><div class="ts-body">';
+    slotActs.forEach(function(a){
+      var d=DIRS[a.directorIdx];
+      html+='<div class="event-block '+TYPE_CLASS[a.tipo]+'" onclick="openEdit(\''+a.id+'\')"><div class="ev-accent"></div><div class="ev-body"><div class="ev-top"><span class="ev-time">'+a.hora+'</span><span class="ev-type">'+TYPE_LABEL[a.tipo]+'</span></div><div class="ev-desc">'+a.descripcion+'</div>'+(isSup&&dirFilter===null?'<div class="ev-dir">'+d.short+' · '+d.plaza+'</div>':'')+'</div></div>';
+    });
+    if(canAdd){
+      html+='<button class="add-slot-btn" onclick="openModal('+(dirForAdd!==null?dirForAdd:0)+',\''+h+'\')">+ Agregar aquí</button>';
+    }
+    html+='</div></div>';
+  });
+  document.getElementById('view-timeline').innerHTML=html||'<div class="no-events">Sin actividades para este día</div>';
+}
+
+function renderAll(){
+  var dk=dateKey(currentDate);
+  var html='<div class="all-grid">';
+  DIRS.forEach(function(d,i){
+    var acts=allActs.filter(function(a){return a.fecha===dk&&a.directorIdx===i;}).sort(function(a,b){return a.hora.localeCompare(b.hora);});
+    var isSup=currentUser==='sup';
+    var canAdd=isSup||currentUser===i;
+    html+='<div class="dir-column"><div class="dc-header"><div class="u-av di-av '+d.avc+'" style="width:32px;height:32px;font-size:11px">'+d.av+'</div><div><div style="font-size:13px;font-weight:500">'+d.name+'</div><div style="font-size:11px;color:#888">'+d.plaza+'</div></div></div><div class="dc-body">';
+    if(acts.length){
+      acts.forEach(function(a){
+        html+='<div class="dc-event '+TYPE_CLASS[a.tipo]+'" onclick="openEdit(\''+a.id+'\')"><div class="dc-accent ev-accent" style="width:3px"></div><div class="dc-info"><div class="dc-row"><span class="dc-time">'+a.hora+'</span><span class="dc-badge ev-type '+TYPE_CLASS[a.tipo].replace('t-','')+'">'+TYPE_LABEL[a.tipo]+'</span></div><div class="dc-text">'+a.descripcion+'</div></div></div>';
+      });
+    } else {
+      html+='<div class="dc-empty">Sin actividades</div>';
+    }
+    if(canAdd) html+='<div style="padding:0 8px 8px"><button class="add-slot-btn" onclick="openModal('+i+',null)">+ Agregar actividad</button></div>';
+    html+='</div></div>';
+  });
+  html+='</div>';
+  document.getElementById('view-all').innerHTML=html;
+}
+
+window.setView=function(v,btn){
+  currentView=v;
+  document.querySelectorAll('.vt').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.getElementById('view-timeline').style.display=v==='timeline'?'':'none';
+  document.getElementById('view-all').style.display=v==='all'?'':'none';
+  render();
+};
 
 window.changeDay=function(n){
   currentDate.setDate(currentDate.getDate()+n);
-  document.getElementById('date-display').textContent=formatDate(currentDate);
-  if(activeTab==='diario')renderDaily();else renderWeekly();
-  updateKPIs();
+  document.getElementById('date-label').textContent=formatDate(currentDate);
+  buildSidebar();render();
 };
 
 window.goToday=function(){
   currentDate=new Date();
-  document.getElementById('date-display').textContent=formatDate(currentDate);
-  if(activeTab==='diario')renderDaily();else renderWeekly();
-  updateKPIs();
+  document.getElementById('date-label').textContent=formatDate(currentDate);
+  buildSidebar();render();
 };
 
-window.switchTab=function(tab,btn){
-  activeTab=tab;
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
-  btn.classList.add('active');
-  document.getElementById('view-diario').style.display=tab==='diario'?'':'none';
-  document.getElementById('view-semanal').style.display=tab==='semanal'?'':'none';
-  if(tab==='semanal')renderWeekly();
-};
-
-function renderDaily(){
-  const dk=dateKey(currentDate);
-  const grid=document.getElementById('directors-grid');
-  grid.innerHTML='';
-  const isSup=currentUser==='sup';
-  directors.forEach(function(d,i){
-    const mine=allActivities.filter(function(a){return a.fecha===dk&&a.directorIdx===i;}).sort(function(a,b){return a.hora.localeCompare(b.hora);});
-    const canAdd=isSup||currentUser===i;
-    const isOwn=!isSup&&currentUser===i;
-    let items='';
-    if(mine.length){
-      mine.forEach(function(a){
-        items+='<div class="act-item" onclick="openEdit(\''+a.id+'\')"><span class="act-time">'+a.hora+'</span><span class="act-text">'+a.descripcion+'</span><span class="act-badge '+typeBadge[a.tipo]+'">'+typeLabels[a.tipo]+'</span></div>';
-      });
-    } else {
-      items='<div class="empty-msg">Sin actividades registradas</div>';
-    }
-    const addBtn=canAdd?'<button class="add-btn" onclick="openModal('+i+')">+ Agregar actividad</button>':'';
-    grid.innerHTML+='<div class="director-card'+(isOwn?' own-card':'')+'"><div class="director-header"><div class="avatar '+d.avClass+'">'+d.av+'</div><div><div class="dir-name">'+d.name+'</div><div class="dir-plaza">Director'+(d.fem?'a':'')+' Estatal · '+d.plaza+'</div></div></div><div class="acts-list">'+items+addBtn+'</div></div>';
-  });
-}
-
-function renderWeekly(){
-  const body=document.getElementById('weekly-body');
-  body.innerHTML='';
-  const dow=currentDate.getDay();
-  const monday=new Date(currentDate);
-  monday.setDate(currentDate.getDate()-(dow===0?6:dow-1));
-  const weekDays=[];
-  for(let i=0;i<5;i++){const d=new Date(monday);d.setDate(monday.getDate()+i);weekDays.push(d);}
-  directors.forEach(function(d,i){
-    let cells='';
-    weekDays.forEach(function(day){
-      const acts=allActivities.filter(function(a){return a.fecha===dateKey(day)&&a.directorIdx===i;});
-      let chips='';
-      acts.forEach(function(a){chips+='<span class="chip" style="background:'+chipBg[a.tipo]+';color:'+chipFg[a.tipo]+'">'+a.hora+' '+typeLabels[a.tipo]+'</span>';});
-      cells+='<td>'+(chips||'<span style="color:#ccc;font-size:11px">—</span>')+'</td>';
-    });
-    body.innerHTML+='<tr><td><span style="font-size:13px;font-weight:500">'+d.short+'</span><br><span style="font-size:11px;color:#888">'+d.plaza+'</span></td>'+cells+'</tr>';
-  });
-}
-
-function updateKPIs(){
-  const dk=dateKey(currentDate);
-  const acts=allActivities.filter(function(a){return a.fecha===dk;});
-  document.getElementById('kpi-act').textContent=acts.length;
-  document.getElementById('kpi-vis').textContent=acts.filter(function(a){return a.tipo==='visita';}).length;
-  document.getElementById('kpi-rep').textContent=acts.filter(function(a){return a.tipo==='reporte';}).length;
-  let sinAct=0;
-  directors.forEach(function(_,i){if(!acts.some(function(a){return a.directorIdx===i;}))sinAct++;});
-  document.getElementById('kpi-alert').textContent=sinAct;
-}
-
-window.openModal=function(dirIdx){
-  editingId=null;modalDirIdx=dirIdx;
-  const d=directors[dirIdx];
-  document.getElementById('modal-title').textContent='Nueva actividad';
-  document.getElementById('modal-sub').textContent=d.name+' · '+d.plaza;
+window.openModal=function(dirIdx,hora){
+  editId=null;modalDir=dirIdx;
+  var d=DIRS[dirIdx];
+  document.getElementById('m-title').textContent='Nueva actividad';
+  document.getElementById('m-sub').textContent=d.name+' · '+d.plaza;
   document.getElementById('f-fecha').value=dateKey(currentDate);
-  document.getElementById('f-hora').value='09:00';
+  document.getElementById('f-hora').value=hora||'09:00';
   document.getElementById('f-tipo').value='visita';
   document.getElementById('f-desc').value='';
   document.getElementById('btn-del').style.display='none';
-  document.getElementById('modal-error').style.display='none';
-  resetSaveBtn();
-  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('m-err').style.display='none';
+  resetBtn();
+  document.getElementById('modal-backdrop').classList.add('open');
 };
 
 window.openEdit=function(id){
-  const a=allActivities.find(function(x){return x.id===id;});
+  var a=allActs.find(function(x){return x.id===id;});
   if(!a)return;
-  const isSup=currentUser==='sup';
-  if(!isSup&&currentUser!==a.directorIdx){showToast('Solo puedes editar tus propias actividades');return;}
-  editingId=id;modalDirIdx=a.directorIdx;
-  const d=directors[a.directorIdx];
-  document.getElementById('modal-title').textContent='Editar actividad';
-  document.getElementById('modal-sub').textContent=d.name+' · '+d.plaza;
+  var isSup=currentUser==='sup';
+  if(!isSup&&currentUser!==a.directorIdx){toast('Solo puedes editar tus propias actividades');return;}
+  editId=id;modalDir=a.directorIdx;
+  var d=DIRS[a.directorIdx];
+  document.getElementById('m-title').textContent='Editar actividad';
+  document.getElementById('m-sub').textContent=d.name+' · '+d.plaza;
   document.getElementById('f-fecha').value=a.fecha;
   document.getElementById('f-hora').value=a.hora;
   document.getElementById('f-tipo').value=a.tipo;
   document.getElementById('f-desc').value=a.descripcion;
   document.getElementById('btn-del').style.display='inline-block';
-  document.getElementById('modal-error').style.display='none';
-  resetSaveBtn();
-  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('m-err').style.display='none';
+  resetBtn();
+  document.getElementById('modal-backdrop').classList.add('open');
 };
 
 window.closeModal=function(){
-  document.getElementById('modal-overlay').classList.remove('open');
-  editingId=null;modalDirIdx=null;
-  resetSaveBtn();
+  document.getElementById('modal-backdrop').classList.remove('open');
+  editId=null;modalDir=null;resetBtn();
 };
 
-window.saveActivity=function(){
-  const fecha=document.getElementById('f-fecha').value;
-  const hora=document.getElementById('f-hora').value;
-  const tipo=document.getElementById('f-tipo').value;
-  const descripcion=document.getElementById('f-desc').value.trim()||'(Sin descripción)';
+window.saveAct=function(){
+  var fecha=document.getElementById('f-fecha').value;
+  var hora=document.getElementById('f-hora').value;
+  var tipo=document.getElementById('f-tipo').value;
+  var desc=document.getElementById('f-desc').value.trim()||'(Sin descripción)';
   if(!fecha||!hora){
-    const e=document.getElementById('modal-error');
-    e.textContent='Por favor indica la fecha y la hora.';
-    e.style.display='block';
-    return;
+    var e=document.getElementById('m-err');e.textContent='Indica la fecha y la hora.';e.style.display='block';return;
   }
-  document.getElementById('modal-error').style.display='none';
-  const btn=document.getElementById('btn-save');
+  document.getElementById('m-err').style.display='none';
+  var btn=document.getElementById('btn-save');
   btn.disabled=true;btn.textContent='Guardando...';
-  const data={directorIdx:modalDirIdx,fecha:fecha,hora:hora,tipo:tipo,descripcion:descripcion,creadoEn:new Date().toISOString()};
-  if(editingId){
-    db.collection('actividades').doc(editingId).update(data)
-      .then(function(){closeModal();showToast('Actividad actualizada ✓');})
-      .catch(function(err){
-        const e=document.getElementById('modal-error');
-        e.textContent='Error al guardar: '+err.message;
-        e.style.display='block';
-        resetSaveBtn();
-      });
+  var data={directorIdx:modalDir,fecha:fecha,hora:hora,tipo:tipo,descripcion:desc,creadoEn:new Date().toISOString()};
+  if(editId){
+    db.collection('actividades').doc(editId).update(data)
+      .then(function(){closeModal();toast('Actividad actualizada ✓');})
+      .catch(function(err){var e=document.getElementById('m-err');e.textContent='Error: '+err.message;e.style.display='block';resetBtn();});
   } else {
     db.collection('actividades').add(data)
-      .then(function(){closeModal();showToast('Actividad guardada ✓');})
-      .catch(function(err){
-        const e=document.getElementById('modal-error');
-        e.textContent='Error al guardar: '+err.message;
-        e.style.display='block';
-        resetSaveBtn();
-      });
+      .then(function(){closeModal();toast('Actividad guardada ✓');})
+      .catch(function(err){var e=document.getElementById('m-err');e.textContent='Error: '+err.message;e.style.display='block';resetBtn();});
   }
 };
 
-window.deleteActivity=function(){
-  if(!editingId)return;
+window.deleteAct=function(){
+  if(!editId)return;
   if(!confirm('¿Eliminar esta actividad?'))return;
-  db.collection('actividades').doc(editingId).delete()
-    .then(function(){closeModal();showToast('Actividad eliminada');})
-    .catch(function(err){showToast('Error: '+err.message);});
+  db.collection('actividades').doc(editId).delete()
+    .then(function(){closeModal();toast('Actividad eliminada');})
+    .catch(function(err){toast('Error: '+err.message);});
 };
 
-document.getElementById('modal-overlay').addEventListener('click',function(e){
-  if(e.target===this)closeModal();
-});
+document.getElementById('modal-backdrop').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* init view */
+document.getElementById('view-all').style.display='none';
 </script>
 </body>
 </html>
